@@ -3,465 +3,235 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abhinav Portfolio</title>
+<title>DigitalCraft Studio</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#0f172a;color:white;line-height:1.6}
-button{cursor:pointer;border:0;border-radius:7px;padding:12px 18px;background:#38bdf8;color:#082f49;font-weight:bold}
-input{width:100%;padding:13px;margin:8px 0;border:1px solid #64748b;border-radius:7px;font-size:16px}
-.hidden{display:none!important}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080808;color:#fff;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+.container{width:90%;max-width:1150px;margin:auto}
+.gold{color:#d6ad60}
 
-/* LOGIN */
-#authPage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0f172a,#164e63)}
-.auth-card{width:100%;max-width:400px;background:#1e293b;padding:30px;border-radius:15px;box-shadow:0 10px 35px #0006}
-.auth-card h1{text-align:center;color:#38bdf8;margin-bottom:8px}
-.auth-card p{text-align:center;color:#cbd5e1;margin-bottom:20px}
-.auth-card button{width:100%;margin-top:10px}
-.auth-card .switch{text-align:center;margin-top:20px}
-.switch a{color:#38bdf8;cursor:pointer}
-.error{color:#f87171;text-align:center;margin-top:10px}
-.success{color:#4ade80;text-align:center;margin-top:10px}
-.password-box{position:relative}
-.password-box input{padding-right:75px}
-.auth-card .password-box .show-pass{
-    position:absolute;
-    right:8px;
-    top:15px;
-    width:auto;
-    margin:0;
-    padding:7px 12px;
-    background:#334155;
-    color:white;
+header{
+position:sticky;top:0;background:#080808;
+border-bottom:1px solid #222;padding:20px 0;
+z-index:99
 }
-/* DASHBOARD */
-header{background:#1e293b;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
-.logo{font-size:24px;font-weight:bold;color:#38bdf8}
-nav{display:flex;gap:13px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-nav a:hover{color:#38bdf8}
-section{padding:55px 8%}
-.hero{min-height:65vh;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(120deg,#0f172a,#164e63)}
-.hero h1{font-size:clamp(35px,7vw,58px)}
-.hero span{color:#38bdf8}
-.hero p{margin:15px 0}
-h2{color:#38bdf8;margin-bottom:18px;font-size:28px}
-.card{background:#1e293b;padding:22px;border-radius:12px;margin-top:15px;box-shadow:0 5px 18px #0002}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
-.item{text-align:center;padding:25px}
-.calculator{max-width:350px}
-.display{background:#020617;color:white;padding:18px;text-align:right;font-size:25px;border-radius:8px;min-height:60px;overflow-wrap:anywhere}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.keys button{padding:15px 5px;font-size:18px}
-.todo-row{display:flex;gap:8px}
-.todo-row input{flex:1;min-width:0}
-#tasks{list-style:none;margin-top:12px}
-#tasks li{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;background:#334155;border-radius:7px}
-#tasks li span{flex:1;overflow-wrap:anywhere}
-#tasks li input{width:auto}
-.done{text-decoration:line-through;opacity:.6}
-#weatherResult{margin-top:15px;line-height:2}
-footer{text-align:center;background:#1e293b;padding:25px}
-#top{position:fixed;bottom:20px;right:20px;border-radius:50%;display:none}
-@media(max-width:600px){
-header{justify-content:center}
-nav{justify-content:center}
-section{padding:40px 6%}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:bold}
+.logo span{color:#d6ad60}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+
+.hero{
+min-height:600px;display:flex;align-items:center;
+background:radial-gradient(circle at 80%,#392b14,#080808 60%)
+}
+.hero-content{padding:80px 0}
+.tag{color:#d6ad60;border:1px solid #d6ad60;
+display:inline-block;padding:10px 15px;border-radius:30px}
+h1{font-size:clamp(40px,7vw,75px);margin:25px 0;line-height:1.15}
+.hero p{color:#aaa;font-size:17px;line-height:1.8;max-width:600px}
+.btn{
+display:inline-block;padding:14px 22px;border-radius:5px;
+text-decoration:none;font-weight:bold;margin:20px 10px 0 0
+}
+.primary{background:#d6ad60;color:#000}
+.secondary{border:1px solid #777;color:white}
+section{padding:85px 0}
+.heading{font-size:40px;margin-bottom:15px}
+.sub{color:#999;margin-bottom:35px;line-height:1.7}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+background:#121212;border:1px solid #282828;
+padding:30px;border-radius:12px;transition:.3s
+}
+.card:hover{border-color:#d6ad60;transform:translateY(-5px)}
+.card h3{margin:15px 0}
+.card p{color:#999;line-height:1.7}
+.icon{font-size:32px}
+
+.portfolio{background:#101010}
+.project{
+padding:30px;border:1px solid #333;border-radius:12px;
+background:linear-gradient(140deg,#222,#0b0b0b)
+}
+.project h3{font-size:26px;margin:20px 0}
+.project p{color:#aaa;line-height:1.7}
+
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.why .card{padding:25px}
+
+.contact{text-align:center;background:radial-gradient(circle,#251b0e,#080808)}
+.contact p{color:#aaa;line-height:1.8;max-width:550px;margin:20px auto}
+
+footer{text-align:center;padding:35px 0;border-top:1px solid #222}
+footer p{color:#888;margin-top:10px;font-size:14px}
+
+@media(max-width:700px){
+.grid{grid-template-columns:1fr}
+.why{grid-template-columns:1fr}
+nav a{margin-left:8px;font-size:12px}
+.logo{font-size:16px}
+.hero{min-height:550px}
+section{padding:60px 0}
+.heading{font-size:32px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN AND SIGNUP PAGE -->
-<div id="authPage">
-<div class="auth-card">
-
-<h1>Abhinav.</h1>
-<p id="authSubtitle">Login to access your portfolio</p>
-
-<div id="loginForm">
-<h2>Welcome Back!</h2>
-
-<input id="loginEmail" type="email" placeholder="Email address">
-
-<div class="password-box">
-<input id="loginPassword" type="password" placeholder="Password">
-<button class="show-pass" type="button" onclick="togglePassword('loginPassword')">Show</button>
-</div>
-
-<button onclick="login()">Login</button>
-
-<p class="switch">Don't have an account?
-<a onclick="showSignup()">Sign Up</a></p>
-</div>
-
-<div id="signupForm" class="hidden">
-<h2>Create Account</h2>
-
-<input id="signupName" type="text" placeholder="Your full name">
-<input id="signupEmail" type="email" placeholder="Email address">
-
-<div class="password-box">
-<input id="signupPassword" type="password" placeholder="Create password">
-<button class="show-pass" type="button" onclick="togglePassword('signupPassword')">Show</button>
-</div>
-
-<button onclick="signup()">Create Account</button>
-
-<p class="switch">Already have an account?
-<a onclick="showLogin()">Login</a></p>
-</div>
-
-<div id="authMessage"></div>
-</div>
-</div>
-
-<!-- MAIN WEBSITE -->
-<div id="mainApp" class="hidden">
-
 <header>
-<div class="logo">Abhinav.</div>
+<div class="container">
 <nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-<a href="#calculator">Calculator</a>
-<a href="#todo">To-Do</a>
-<a href="#weather">Weather</a>
+<div class="logo">DIGITAL<span>CRAFT</span></div>
+<div>
+<a href="#services">Services</a>
+<a href="#portfolio">Work</a>
+<a href="#contact">Contact</a>
+</div>
 </nav>
-<button onclick="logout()">Logout</button>
+</div>
 </header>
 
-<section class="hero" id="home">
-<h1>Hello, <span id="welcomeName">Abhinav</span>!</h1>
-<h2>Welcome to Your Dashboard</h2>
-<p>Student | Learner | Future Developer</p>
-<a href="#about"><button>Explore Website</button></a>
-</section>
+<section class="hero">
+<div class="container">
+<div class="tag">WEB DESIGN & DEVELOPMENT</div>
 
-<section id="about">
-<h2>About Me</h2>
-<div class="card">
-<p>Hello! My name is Abhinav.</p>
-<p>I love learning new things and technology.</p>
-<p>My goal is to become a successful web developer.</p>
-<p>I believe in hard work and continuous improvement.</p>
+<h1>We Build Websites<br>
+That <span class="gold">Grow Businesses.</span></h1>
+
+<p>
+We create modern, professional and mobile-friendly websites
+to help your business build a strong online presence.
+Your vision deserves a powerful digital experience.
+</p>
+
+<a class="btn primary" href="#contact">Get Your Website →</a>
+<a class="btn secondary" href="#portfolio">Explore Our Work</a>
 </div>
 </section>
 
-<section id="skills">
-<h2>My Skills</h2>
+<section id="services">
+<div class="container">
+<h2 class="heading">Our <span class="gold">Services</span></h2>
+<p class="sub">Solutions to take your business online.</p>
+
 <div class="grid">
-<div class="card item">🌐 HTML</div>
-<div class="card item">🎨 CSS</div>
-<div class="card item">💻 JavaScript</div>
-<div class="card item">🗣️ Communication</div>
-<div class="card item">🧠 Growth Mindset</div>
-<div class="card item">🤝 Teamwork</div>
+
+<div class="card">
+<div class="icon">🌐</div>
+<h3>Business Websites</h3>
+<p>Professional websites to showcase your business, services and contact details.</p>
+</div>
+
+<div class="card">
+<div class="icon">🛒</div>
+<h3>E-commerce Websites</h3>
+<p>Online stores where customers can explore products and shop online.</p>
+</div>
+
+<div class="card">
+<div class="icon">🚀</div>
+<h3>Landing Pages</h3>
+<p>Beautiful landing pages for products, services and marketing campaigns.</p>
+</div>
+
+</div>
 </div>
 </section>
 
-<section id="projects">
-<h2>My Projects</h2>
+<section id="portfolio" class="portfolio">
+<div class="container">
+<h2 class="heading">Our <span class="gold">Portfolio</span></h2>
+<p class="sub">Website concepts and design projects.</p>
+
 <div class="grid">
-<div class="card item"><h3>Portfolio</h3><p>Personal website</p></div>
-<div class="card item"><h3>Calculator</h3><p>Working calculator</p></div>
-<div class="card item"><h3>To-Do List</h3><p>Manage daily tasks</p></div>
-<div class="card item"><h3>Weather App</h3><p>Live weather checker</p></div>
-</div>
-</section>
 
-<section id="calculator">
-<h2>Calculator</h2>
-<div class="card calculator">
-<div class="display" id="display">0</div>
-<div class="keys">
-<button onclick="clearCalc()">C</button>
-<button onclick="deleteCalc()">DEL</button>
-<button onclick="press('%')">%</button>
-<button onclick="press('/')">÷</button>
-<button onclick="press('7')">7</button>
-<button onclick="press('8')">8</button>
-<button onclick="press('9')">9</button>
-<button onclick="press('*')">×</button>
-<button onclick="press('4')">4</button>
-<button onclick="press('5')">5</button>
-<button onclick="press('6')">6</button>
-<button onclick="press('-')">−</button>
-<button onclick="press('1')">1</button>
-<button onclick="press('2')">2</button>
-<button onclick="press('3')">3</button>
-<button onclick="press('+')">+</button>
-<button onclick="press('0')">0</button>
-<button onclick="press('.')">.</button>
-<button onclick="calculate()" style="grid-column:span 2">=</button>
+<div class="project">
+<div class="gold">BUSINESS WEBSITE</div>
+<h3>Restaurant Website</h3>
+<p>Modern restaurant design with menu, contact and booking information.</p>
+</div>
+
+<div class="project">
+<div class="gold">E-COMMERCE</div>
+<h3>Fashion Store</h3>
+<p>Stylish online shopping experience for clothing brands.</p>
+</div>
+
+<div class="project">
+<div class="gold">BUSINESS WEBSITE</div>
+<h3>Agency Website</h3>
+<p>Professional digital presence for service-based businesses.</p>
+</div>
+
 </div>
 </div>
 </section>
 
-<section id="todo">
-<h2>To-Do List</h2>
+<section>
+<div class="container">
+<h2 class="heading">Why Choose <span class="gold">Us?</span></h2>
+<p class="sub">We focus on design, quality and your business goals.</p>
+
+<div class="why">
 <div class="card">
-<div class="todo-row">
-<input id="taskInput" placeholder="Write your task">
-<button onclick="addTask()">Add</button>
+<h3>✨ Modern Design</h3>
+<p>Beautiful and professional designs that make your brand stand out.</p>
 </div>
-<ul id="tasks"></ul>
+
+<div class="card">
+<h3>📱 Mobile Friendly</h3>
+<p>Your website works beautifully on smartphones and computers.</p>
+</div>
+
+<div class="card">
+<h3>⚡ Fast Experience</h3>
+<p>Simple and smooth website browsing for your visitors.</p>
+</div>
+
+<div class="card">
+<h3>🤝 Personal Support</h3>
+<p>We help you throughout your website project.</p>
+</div>
+</div>
 </div>
 </section>
 
-<section id="weather">
-<h2>Live Weather App</h2>
-<div class="card">
-<p>Enter your city name:</p>
-<input id="city" placeholder="Example: Lucknow">
-<button onclick="getWeather()">Check Weather</button>
-<div id="weatherResult"></div>
+<section id="contact" class="contact">
+<div class="container">
+<h2 class="heading">Let's Build Your <span class="gold">Website.</span></h2>
+
+<p>
+Ready to take your business online?
+Contact us today and let's create something amazing.
+</p>
+
+<a class="btn primary"
+href="https://www.instagram.com/digitalcraft.web/">
+Contact on Instagram ↗
+</a>
+
+<a class="btn secondary"
+href="https://wa.me/91YOURNUMBER">
+WhatsApp Us ↗
+</a>
 </div>
 </section>
 
 <footer>
-<p>© 2026 Abhinav | Made with ❤️</p>
-<p>Keep Learning, Keep Growing!</p>
+<div class="logo">DIGITAL<span>CRAFT</span> STUDIO</div>
+<p>Design. Develop. Grow.</p>
+<p>© 2026 DigitalCraft Studio</p>
+<p>
+<a style="color:#d6ad60"
+href="https://instagram.com/digitalcraft.web">
+Instagram @digitalcraft.web
+</a>
+</p>
 </footer>
-
-<button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-</div>
-
-<script>
-// AUTHENTICATION DEMO
-function getUsers(){
-try{return JSON.parse(localStorage.getItem("demoUsers")||"[]")}
-catch{return []}
-}
-
-function showMessage(message,type="error"){
-const box=document.getElementById("authMessage");
-box.textContent=message;
-box.className=type;
-}
-
-function showSignup(){
-document.getElementById("loginForm").classList.add("hidden");
-document.getElementById("signupForm").classList.remove("hidden");
-document.getElementById("authSubtitle").textContent="Create your account";
-showMessage("");
-}
-
-function showLogin(){
-document.getElementById("signupForm").classList.add("hidden");
-document.getElementById("loginForm").classList.remove("hidden");
-document.getElementById("authSubtitle").textContent="Login to access your portfolio";
-showMessage("");
-}
-
-function togglePassword(id){
-const field=document.getElementById(id);
-field.type=field.type==="password"?"text":"password";
-}
-
-function signup(){
-const name=document.getElementById("signupName").value.trim();
-const email=document.getElementById("signupEmail").value.trim().toLowerCase();
-const password=document.getElementById("signupPassword").value;
-
-if(!name||!email||!password){
-showMessage("Please fill in all fields.");
-return;
-}
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-showMessage("Please enter a valid email.");
-return;
-}
-if(password.length<6){
-showMessage("Password must be at least 6 characters.");
-return;
-}
-
-const users=getUsers();
-if(users.some(user=>user.email===email)){
-showMessage("This email is already registered. Please login.");
-return;
-}
-
-users.push({name,email,password});
-localStorage.setItem("demoUsers",JSON.stringify(users));
-openDashboard({name,email});
-}
-
-function login(){
-const email=document.getElementById("loginEmail").value.trim().toLowerCase();
-const password=document.getElementById("loginPassword").value;
-
-if(!email||!password){
-showMessage("Enter your email and password.");
-return;
-}
-
-const user=getUsers().find(user=>user.email===email&&user.password===password);
-if(!user){
-showMessage("Incorrect email or password. Please try again.");
-return;
-}
-openDashboard(user);
-}
-
-function openDashboard(user){
-localStorage.setItem("demoSession",JSON.stringify({name:user.name,email:user.email}));
-document.getElementById("authPage").classList.add("hidden");
-document.getElementById("mainApp").classList.remove("hidden");
-document.getElementById("welcomeName").textContent=user.name;
-window.scrollTo(0,0);
-}
-
-function logout(){
-localStorage.removeItem("demoSession");
-document.getElementById("mainApp").classList.add("hidden");
-document.getElementById("authPage").classList.remove("hidden");
-showLogin();
-}
-
-// Restore demo session on refresh
-try{
-const session=JSON.parse(localStorage.getItem("demoSession")||"null");
-if(session&&session.name){
-openDashboard(session);
-}
-}catch{
-localStorage.removeItem("demoSession");
-}
-
-// CALCULATOR
-let expression="";
-const display=document.getElementById("display");
-
-function press(value){
-expression+=value;
-display.textContent=expression;
-}
-function clearCalc(){
-expression="";
-display.textContent="0";
-}
-function deleteCalc(){
-expression=expression.slice(0,-1);
-display.textContent=expression||"0";
-}
-function calculate(){
-try{
-if(!/^[0-9+\-*/%.() ]+$/.test(expression))throw Error();
-const answer=Function('"use strict";return ('+expression+')')();
-if(!Number.isFinite(answer))throw Error();
-expression=String(answer);
-display.textContent=expression;
-}catch{
-expression="";
-display.textContent="Error";
-}
-}
-
-// TO-DO LIST
-let tasks=JSON.parse(localStorage.getItem("myTasks")||"[]");
-
-function saveTasks(){
-localStorage.setItem("myTasks",JSON.stringify(tasks));
-}
-function showTasks(){
-const list=document.getElementById("tasks");
-list.innerHTML="";
-tasks.forEach((task,index)=>{
-const li=document.createElement("li");
-const check=document.createElement("input");
-check.type="checkbox";
-check.checked=task.done;
-check.onchange=()=>{
-tasks[index].done=check.checked;
-saveTasks();
-showTasks();
-};
-const span=document.createElement("span");
-span.textContent=task.text;
-if(task.done)span.className="done";
-const del=document.createElement("button");
-del.textContent="Delete";
-del.onclick=()=>{
-tasks.splice(index,1);
-saveTasks();
-showTasks();
-};
-li.append(check,span,del);
-list.append(li);
-});
-}
-function addTask(){
-const input=document.getElementById("taskInput");
-const value=input.value.trim();
-if(!value){alert("Please enter a task");return;}
-tasks.push({text:value,done:false});
-input.value="";
-saveTasks();
-showTasks();
-}
-document.getElementById("taskInput").addEventListener("keydown",e=>{
-if(e.key==="Enter")addTask();
-});
-showTasks();
-
-// WEATHER APP
-async function getWeather(){
-const city=document.getElementById("city").value.trim();
-const output=document.getElementById("weatherResult");
-if(!city){output.textContent="Please enter a city name.";return;}
-output.textContent="Loading...";
-
-try{
-const geo=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(city)+"&count=1&language=en&format=json");
-if(!geo.ok)throw Error();
-const location=await geo.json();
-if(!location.results||!location.results.length){
-output.textContent="City not found.";
-return;
-}
-const place=location.results[0];
-const url="https://api.open-meteo.com/v1/forecast?latitude="+place.latitude+"&longitude="+place.longitude+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m";
-const response=await fetch(url);
-if(!response.ok)throw Error();
-const data=await response.json();
-const w=data.current;
-const codes={0:"Clear Sky",1:"Mainly Clear",2:"Partly Cloudy",3:"Overcast",45:"Foggy",48:"Foggy",51:"Drizzle",61:"Rain",63:"Moderate Rain",65:"Heavy Rain",71:"Snow",80:"Rain Showers",95:"Thunderstorm"};
-
-output.textContent="";
-const title=document.createElement("h3");
-title.textContent=place.name+", "+(place.country||"");
-output.append(title);
-
-[
-"Temperature: "+w.temperature_2m+"°C",
-"Feels Like: "+w.apparent_temperature+"°C",
-"Weather: "+(codes[w.weather_code]||"Unknown"),
-"Humidity: "+w.relative_humidity_2m+"%",
-"Wind Speed: "+w.wind_speed_10m+" km/h"
-].forEach(line=>{
-const p=document.createElement("p");
-p.textContent=line;
-output.append(p);
-});
-}catch{
-output.textContent="Weather could not load. Check your internet.";
-}
-}
-
-document.getElementById("city").addEventListener("keydown",e=>{
-if(e.key==="Enter")getWeather();
-});
-
-// BACK TO TOP
-window.addEventListener("scroll",()=>{
-document.getElementById("top").style.display=window.scrollY>300?"block":"none";
-});
-</script>
 
 </body>
 </html>
