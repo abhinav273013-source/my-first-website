@@ -4,459 +4,779 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Abhinav's Developer Portfolio">
-<title>Abhinav | Web Developer</title>
+
+<title>Abhinav | Web Developer Portfolio</title>
+
+<meta name="description" content="Abhinav's personal portfolio website. Explore web development projects, skills and services.">
 
 <style>
+
+/* ===== GLOBAL ===== */
+
 :root {
-  --bg: #080b12;
-  --card: #141e2e;
-  --text: #f4f7fb;
-  --muted: #a7b2c3;
-  --accent: #69e0d0;
-  --accent2: #8d9cff;
+    --bg: #070914;
+    --card: #101426;
+    --blue: #3987ff;
+    --purple: #9747ff;
+    --text: #ffffff;
+    --muted: #a5abc0;
+    --border: rgba(255,255,255,0.09);
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
 .container {
-  width: 90%;
-  max-width: 1120px;
-  margin: auto;
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
 }
 
+/* ===== BACKGROUND ===== */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: var(--purple);
+    filter: blur(180px);
+    opacity: 0.13;
+    top: 100px;
+    right: -150px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ===== NAVBAR ===== */
+
 header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(8,11,18,.95);
-  border-bottom: 1px solid #263044;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(7,9,20,0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
 }
 
 nav {
-  min-height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .logo {
-  color: var(--accent);
-  font-size: 25px;
-  font-weight: bold;
-  text-decoration: none;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--blue);
 }
 
 .nav-links {
-  display: flex;
-  gap: 25px;
+    display: flex;
+    gap: 30px;
+    align-items: center;
 }
 
 .nav-links a {
-  color: white;
-  text-decoration: none;
-  transition: .3s;
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
 }
 
 .nav-links a:hover {
-  color: var(--accent);
+    color: var(--blue);
 }
 
 .menu-btn {
-  display: none;
-  padding: 8px 12px;
-  background: var(--card);
-  color: white;
-  border: 1px solid #344052;
-  border-radius: 8px;
-  cursor: pointer;
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
 }
 
+/* ===== HERO SECTION ===== */
+
 .hero {
-  min-height: 85vh;
-  display: flex;
-  align-items: center;
-  background:
-    radial-gradient(circle at 15% 20%, #153b3c, transparent 40%),
-    radial-gradient(circle at 90% 80%, #24294d, transparent 40%);
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 100px 0;
 }
 
 .hero-content {
-  padding: 80px 0;
+    max-width: 800px;
 }
 
-.badge {
-  color: var(--accent);
-  border: 1px solid #37635e;
-  display: inline-block;
-  padding: 7px 15px;
-  border-radius: 30px;
-  margin-bottom: 25px;
+.tag {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid rgba(57,135,255,0.4);
+    border-radius: 30px;
+    color: #77aaff;
+    background: rgba(57,135,255,0.08);
+    font-size: 13px;
+    margin-bottom: 25px;
 }
 
 .hero h1 {
-  font-size: clamp(40px, 7vw, 75px);
-  line-height: 1.1;
-  margin-bottom: 20px;
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
 }
 
 .gradient {
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  color: transparent;
+    background: linear-gradient(90deg, #3987ff, #a45cff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .hero p {
-  color: var(--muted);
-  font-size: 18px;
-  max-width: 650px;
-  margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
 .btn {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 13px 23px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: .3s;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s;
 }
 
-.btn-primary {
-  color: #080b12;
-  background: var(--accent);
+.primary {
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    color: white;
 }
 
-.btn-secondary {
-  color: white;
-  border: 1px solid #536176;
-  margin-left: 10px;
+.secondary {
+    border: 1px solid var(--border);
+    color: white;
 }
 
 .btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px #0005;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(57,135,255,0.2);
 }
 
+/* ===== SECTION COMMON ===== */
+
 section {
-  scroll-margin-top: 90px;
+    scroll-margin-top: 90px;
 }
 
 .section {
-  padding: 80px 0;
+    padding: 85px 0;
 }
 
 .section-title {
-  font-size: 38px;
-  margin-bottom: 15px;
+    text-align: center;
+    margin-bottom: 45px;
 }
 
-.section-description {
-  color: var(--muted);
-  margin-bottom: 35px;
+.section-title small {
+    color: var(--blue);
+    letter-spacing: 3px;
+    font-weight: bold;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+.section-title h2 {
+    font-size: 38px;
+    margin-top: 10px;
 }
 
-.card {
-  background: linear-gradient(145deg, #182337, #101725);
-  padding: 28px;
-  border-radius: 18px;
-  border: 1px solid #29364b;
-  transition: .3s;
+.section-title p {
+    color: var(--muted);
+    margin-top: 10px;
 }
 
-.card:hover {
-  transform: translateY(-8px);
-  border-color: var(--accent);
-}
-
-.card h3 {
-  font-size: 21px;
-  margin-bottom: 12px;
-}
-
-.card p {
-  color: var(--muted);
-}
-
-.card a {
-  display: inline-block;
-  margin-top: 18px;
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: bold;
-}
+/* ===== ABOUT ===== */
 
 .about-box {
-  background: var(--card);
-  padding: 35px;
-  border-radius: 20px;
-  border: 1px solid #29364b;
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    text-align: center;
 }
 
 .about-box p {
-  color: var(--muted);
-  margin-top: 12px;
+    color: var(--muted);
+    font-size: 16px;
 }
+
+/* ===== SKILLS ===== */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--blue);
+}
+
+.skill-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ===== PROJECTS & SERVICES ===== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    padding: 28px;
+    background: linear-gradient(145deg, #121a31, #0d1020);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.card a {
+    color: #79aaff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ===== CONTACT ===== */
 
 .contact-box {
-  background: linear-gradient(120deg, #153b3c, #24294d);
-  padding: 40px;
-  border-radius: 20px;
+    text-align: center;
+    padding: 55px 25px;
+    border-radius: 20px;
+    border: 1px solid rgba(151,71,255,0.3);
+    background: linear-gradient(
+        135deg,
+        rgba(57,135,255,0.12),
+        rgba(151,71,255,0.12)
+    );
 }
+
+.contact-box h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* ===== FOOTER ===== */
 
 footer {
-  padding: 30px;
-  text-align: center;
-  color: var(--muted);
-  border-top: 1px solid #29364b;
+    padding: 28px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
 }
 
+/* ===== ANIMATION ===== */
+
 .reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: .7s;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s, transform 0.7s;
 }
 
 .reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+    opacity: 1;
+    transform: translateY(0);
 }
 
-@media(max-width: 700px) {
-  .menu-btn {
-    display: block;
-  }
+/* ===== RESPONSIVE ===== */
 
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 75px;
-    left: 0;
-    width: 100%;
-    padding: 25px;
-    background: #101725;
-    flex-direction: column;
-  }
+@media(max-width: 768px) {
 
-  .nav-links.open {
-    display: flex;
-  }
+    .menu-btn {
+        display: block;
+    }
 
-  .cards {
-    grid-template-columns: 1fr;
-  }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #0b1020;
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+    }
 
-  .hero {
-    min-height: 75vh;
-  }
+    .nav-links.open {
+        display: flex;
+    }
 
-  .section-title {
-    font-size: 30px;
-  }
+    .hero {
+        min-height: 550px;
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .skills-grid,
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .contact-box h2 {
+        font-size: 28px;
+    }
 }
 
 @media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition: none !important;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- NAVBAR -->
+
 <header>
-  <div class="container">
-    <nav>
-      <a href="index.html" class="logo">ABHINAV.</a>
+    <div class="container">
+        <nav>
 
-      <button class="menu-btn" id="menuBtn">☰</button>
+            <a href="index.html" class="logo">
+                ABHINAV<span>.</span>
+            </a>
 
-      <div class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="services.html">Services</a>
-        <a href="contact.html">Contact</a>
-      </div>
-    </nav>
-  </div>
+            <button class="menu-btn" id="menuBtn"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+        </nav>
+    </div>
 </header>
 
 <main>
 
+<!-- HERO SECTION -->
+
 <section class="hero">
-  <div class="container hero-content reveal">
-    <span class="badge">Welcome to my Portfolio</span>
+    <div class="container">
 
-    <h1>
-      Hi, I'm <span class="gradient">Abhinav.</span><br>
-      I Build for the Web.
-    </h1>
+        <div class="hero-content reveal">
 
-    <p>Aspiring Web Developer | Creative Learner | Future Entrepreneur</p>
+            <span class="tag">
+                ✦ Welcome to my portfolio
+            </span>
 
-    <p>
-      I enjoy learning new technologies and creating
-      useful and modern digital experiences.
-    </p>
+            <h1>
+                Hi, I'm <span class="gradient">Abhinav.</span>
+                <br>
+                I Build Digital Experiences.
+            </h1>
 
-    <a href="projects.html" class="btn btn-primary">
-      Explore My Work ↗
-    </a>
+            <p>
+                I am an aspiring Web Developer, creative learner
+                and future entrepreneur. I enjoy learning new
+                technologies and building modern websites
+                that make a difference.
+            </p>
 
-    <a href="contact.html" class="btn btn-secondary">
-      Contact Me
-    </a>
-  </div>
+            <div class="buttons">
+
+                <a href="projects.html" class="btn primary">
+                    Explore My Work ↗
+                </a>
+
+                <a href="contact.html" class="btn secondary">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
 </section>
+
+<!-- ABOUT SECTION -->
 
 <section class="section" id="about">
-  <div class="container reveal">
+    <div class="container">
 
-    <h2 class="section-title">
-      About Me
-    </h2>
+        <div class="section-title reveal">
+            <small>ABOUT ME</small>
+            <h2>Who Am I?</h2>
+            <p>Get to know more about my journey.</p>
+        </div>
 
-    <p class="section-description">
-      Learning Today. Creating Tomorrow.
-    </p>
+        <div class="about-box reveal">
 
-    <div class="about-box">
-      <h2>Creative Mind. Curious Learner.</h2>
+            <p>
+                Hello! My name is Abhinav. I am passionate about
+                technology, web development and learning new skills.
+                I enjoy creating websites and exploring how
+                technology can solve real-world problems.
 
-      <p>
-        I am an aspiring web developer who enjoys
-        exploring technology and improving my skills.
-      </p>
+                My goal is to become a professional web developer
+                and build useful digital solutions for businesses.
+            </p>
 
-      <p>
-        My goal is to create useful, modern and
-        professional websites.
-      </p>
+            <br>
 
-      <a href="about.html" class="btn btn-primary">
-        Read More →
-      </a>
+            <a href="about.html" class="btn primary">
+                More About Me →
+            </a>
+
+        </div>
+
     </div>
-
-  </div>
 </section>
 
-<section class="section" id="explore">
-  <div class="container">
+<!-- SKILLS SECTION -->
 
-    <div class="reveal">
-      <h2 class="section-title">Explore My Website</h2>
+<section class="section" id="skills">
+    <div class="container">
 
-      <p class="section-description">
-        Explore my journey, projects and services.
-      </p>
+        <div class="section-title reveal">
+            <small>MY SKILLS</small>
+            <h2>Technologies I Explore</h2>
+            <p>My web development learning journey.</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🌐</div>
+                <h3>HTML</h3>
+                <p>Learning to build website structure.</p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🎨</div>
+                <h3>CSS</h3>
+                <p>Learning modern website styling.</p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">⚡</div>
+                <h3>JavaScript</h3>
+                <p>Exploring interactive web experiences.</p>
+            </div>
+
+        </div>
+
     </div>
-
-    <div class="cards">
-
-      <div class="card reveal">
-        <h3>About Me</h3>
-        <p>Learn more about my journey and goals.</p>
-        <a href="about.html">Read More →</a>
-      </div>
-
-      <div class="card reveal">
-        <h3>My Projects</h3>
-        <p>Explore my development projects and skills.</p>
-        <a href="projects.html">View Projects →</a>
-      </div>
-
-      <div class="card reveal">
-        <h3>My Services</h3>
-        <p>Discover my digital services.</p>
-        <a href="services.html">Explore Services →</a>
-      </div>
-
-    </div>
-  </div>
 </section>
 
-<section class="section">
-  <div class="container reveal">
-    <div class="contact-box">
-      <h2 class="section-title">Let's Work Together</h2>
+<!-- PROJECTS SECTION -->
 
-      <p>
-        Have a project idea? Let's connect and
-        create something amazing.
-      </p>
+<section class="section" id="projects">
+    <div class="container">
 
-      <a href="contact.html" class="btn btn-primary">
-        Contact Me ↗
-      </a>
+        <div class="section-title reveal">
+            <small>MY WORK</small>
+            <h2>Featured Projects</h2>
+            <p>Explore my development work and ideas.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card reveal">
+                <div class="card-icon">💻</div>
+                <h3>Personal Portfolio</h3>
+                <p>
+                    A personal website to showcase my journey,
+                    skills and projects.
+                </p>
+                <a href="projects.html">Explore Projects →</a>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-icon">🌍</div>
+                <h3>Web Development</h3>
+                <p>
+                    Exploring modern website layouts
+                    and development techniques.
+                </p>
+                <a href="projects.html">Explore Projects →</a>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-icon">🚀</div>
+                <h3>Creative Ideas</h3>
+                <p>
+                    Learning and building new digital
+                    projects through practice.
+                </p>
+                <a href="projects.html">Explore Projects →</a>
+            </div>
+
+        </div>
+
     </div>
-  </div>
+</section>
+
+<!-- SERVICES SECTION -->
+
+<section class="section" id="services">
+    <div class="container">
+
+        <div class="section-title reveal">
+            <small>WHAT I DO</small>
+            <h2>My Services</h2>
+            <p>Digital solutions I am developing skills to provide.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card reveal">
+                <div class="card-icon">🖥️</div>
+                <h3>Website Design</h3>
+                <p>
+                    Modern and attractive website layouts
+                    for personal and business websites.
+                </p>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-icon">⚙️</div>
+                <h3>Website Development</h3>
+                <p>
+                    Learning to create responsive
+                    and functional websites.
+                </p>
+            </div>
+
+            <div class="card reveal">
+                <div class="card-icon">📱</div>
+                <h3>Responsive Design</h3>
+                <p>
+                    Websites designed to work on
+                    mobile, tablet and desktop screens.
+                </p>
+            </div>
+
+        </div>
+
+        <div style="text-align:center; margin-top:35px;">
+            <a href="services.html" class="btn secondary">
+                View All Services →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="section" id="contact">
+    <div class="container">
+
+        <div class="contact-box reveal">
+
+            <h2>Let's Work Together!</h2>
+
+            <p>
+                Have an idea or want to connect?
+                I would love to hear from you.
+            </p>
+
+            <a href="contact.html" class="btn primary">
+                Get In Touch ↗
+            </a>
+
+        </div>
+
+    </div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
-  © <span id="year"></span> Abhinav | All Rights Reserved
+    <div class="container">
+        <p>
+            © <span id="year"></span> Abhinav.
+            All Rights Reserved.
+        </p>
+        <p>Designed with passion 💙</p>
+    </div>
 </footer>
 
+<!-- JAVASCRIPT -->
+
 <script>
+
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
-menuBtn.addEventListener("click", function() {
-  navLinks.classList.toggle("open");
+menuBtn.addEventListener("click", () => {
+
+    const isOpen = navLinks.classList.toggle("open");
+
+    menuBtn.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+
 });
 
 navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-  });
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuBtn.setAttribute("aria-expanded", "false");
+
+        menuBtn.textContent = "☰";
+
+    });
+
 });
+
+// Automatic year
 
 document.getElementById("year").textContent =
-  new Date().getFullYear();
+    new Date().getFullYear();
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-});
+// Scroll animation
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, { threshold: 0.12 });
 
 document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
+    observer.observe(element);
 });
+
 </script>
 
 </body>
