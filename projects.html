@@ -2,256 +2,902 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Projects | Abhinav Singh</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Abhinav</title>
+<meta name="description" content="Explore web development demo projects by Abhinav.">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+<style>
+:root {
+  --bg: #080b12;
+  --card: #111827;
+  --text: #f4f7fb;
+  --muted: #a7b2c3;
+  --accent: #69e0d0;
+  --accent2: #8d9cff;
+  --border: #29364b;
+}
 
-    body {
-      background: #080b16;
-      color: #fff;
-      line-height: 1.6;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 8%;
-      background: #0d1222;
-      border-bottom: 1px solid #252b45;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    .logo {
-      font-size: 24px;
-      font-weight: bold;
-      color: #60a5fa;
-    }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
 
-    nav a {
-      color: #ddd;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 14px;
-    }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-    nav a:hover {
-      color: #60a5fa;
-    }
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
 
-    .hero {
-      text-align: center;
-      padding: 90px 20px 50px;
-    }
+/* HEADER */
 
-    .hero h1 {
-      font-size: 48px;
-      margin-bottom: 15px;
-    }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8, 11, 18, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
 
-    .hero h1 span {
-      background: linear-gradient(90deg, #60a5fa, #c084fc);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
+.navbar {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .hero p {
-      color: #aab2c5;
-      max-width: 600px;
-      margin: auto;
-    }
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
 
-    .projects {
-      padding: 40px 8% 90px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 25px;
-    }
+.logo span {
+  color: var(--accent);
+}
 
-    .card {
-      background: #11182b;
-      border: 1px solid #283450;
-      border-radius: 16px;
-      padding: 28px;
-      transition: 0.3s;
-    }
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
 
-    .card:hover {
-      transform: translateY(-8px);
-      border-color: #818cf8;
-      box-shadow: 0 12px 35px #6366f122;
-    }
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: .3s;
+}
 
-    .number {
-      color: #a78bfa;
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent);
+}
 
-    .card h2 {
-      font-size: 22px;
-      margin-bottom: 12px;
-    }
+.menu-btn {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 21px;
+  cursor: pointer;
+}
 
-    .card p {
-      color: #aab2c5;
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
+/* HERO */
 
-    .tags {
-      margin-bottom: 22px;
-    }
+.hero {
+  padding: 90px 0 55px;
+  text-align: center;
+}
 
-    .tags span {
-      display: inline-block;
-      background: #202a43;
-      color: #93c5fd;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      margin: 3px;
-    }
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
 
-    .buttons a {
-      display: inline-block;
-      text-decoration: none;
-      padding: 9px 15px;
-      border-radius: 7px;
-      margin: 4px 5px 0 0;
-      font-size: 13px;
-      font-weight: bold;
-    }
+.hero h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  line-height: 1.15;
+  margin: 18px 0;
+}
 
-    .demo {
-      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-      color: white;
-    }
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
-    .github {
-      border: 1px solid #64748b;
-      color: white;
-    }
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+  font-size: 16px;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #8993a8;
-      border-top: 1px solid #252b45;
-    }
+/* PROJECT TOOLBAR */
 
-    @media(max-width: 650px) {
-      nav {
-        flex-direction: column;
-        gap: 15px;
-      }
+.projects-section {
+  padding: 35px 0 90px;
+}
 
-      nav a {
-        margin: 0 6px;
-        font-size: 12px;
-      }
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
 
-      .hero h1 {
-        font-size: 36px;
-      }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
-      .projects {
-        padding-left: 6%;
-        padding-right: 6%;
-      }
-    }
-  </style>
+.filter-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 9px 17px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: linear-gradient(90deg, #69e0d0, #8d9cff);
+  color: #081018;
+  border-color: transparent;
+  font-weight: bold;
+}
+
+.search-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 10px;
+  outline: none;
+  width: 230px;
+  max-width: 100%;
+}
+
+.search-box:focus {
+  border-color: var(--accent);
+}
+
+/* PROJECT GRID */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  overflow: hidden;
+  transition: .35s;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--accent);
+  box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.project-visual {
+  height: 190px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.visual-restaurant {
+  background: linear-gradient(135deg, #422b25, #a45d3e);
+}
+
+.visual-shop {
+  background: linear-gradient(135deg, #172c4d, #5c65a9);
+}
+
+.visual-education {
+  background: linear-gradient(135deg, #123b3a, #287d76);
+}
+
+.visual-portfolio {
+  background: linear-gradient(135deg, #35214c, #7951a6);
+}
+
+.visual-fitness {
+  background: linear-gradient(135deg, #49252c, #a34b62);
+}
+
+.visual-travel {
+  background: linear-gradient(135deg, #163d51, #3989a2);
+}
+
+.mockup {
+  width: 85%;
+  max-width: 280px;
+  background: rgba(255,255,255,.95);
+  border-radius: 10px;
+  padding: 13px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  color: #172033;
+}
+
+.mockup-top {
+  height: 8px;
+  width: 40%;
+  background: #263b55;
+  border-radius: 10px;
+  margin-bottom: 13px;
+}
+
+.mockup-image {
+  height: 65px;
+  border-radius: 6px;
+  margin: 10px 0;
+  background: linear-gradient(120deg, #69e0d0, #8d9cff);
+}
+
+.mockup-lines {
+  height: 6px;
+  width: 75%;
+  background: #d7dce5;
+  border-radius: 10px;
+  margin: 7px 0;
+}
+
+.mockup-lines.short {
+  width: 45%;
+}
+
+.project-content {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-category {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+}
+
+.project-content h3 {
+  font-size: 21px;
+  margin: 8px 0;
+}
+
+.project-content p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+.tags span {
+  color: #c5d0e0;
+  background: #1c293b;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.project-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #071018;
+  border: none;
+  font-weight: bold;
+}
+
+.btn-secondary {
+  color: var(--text);
+  background: transparent;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.empty-message {
+  display: none;
+  text-align: center;
+  color: var(--muted);
+  padding: 50px 10px;
+}
+
+/* CTA */
+
+.cta {
+  margin: 0 auto 85px;
+  padding: 55px 25px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  text-align: center;
+  background: linear-gradient(120deg, #111d2b, #19152c);
+}
+
+.cta h2 {
+  font-size: clamp(26px, 4vw, 38px);
+  margin-bottom: 12px;
+}
+
+.cta p {
+  color: var(--muted);
+  margin-bottom: 23px;
+}
+
+/* MODAL */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,.8);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-box {
+  width: min(500px, 100%);
+  background: #111827;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  position: relative;
+}
+
+.modal-box h2 {
+  margin: 10px 0;
+}
+
+.modal-box p {
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.modal-close {
+  position: absolute;
+  right: 16px;
+  top: 12px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: #0d1420;
+    padding: 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero {
+    padding: 65px 0 40px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .filters {
+    gap: 7px;
+  }
+
+  .filter-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <nav>
-    <div class="logo">Abhinav.</div>
-    <div>
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">ABHINAV<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="projects.html">Projects</a>
+      <a href="projects.html" class="active">Projects</a>
       <a href="services.html">Services</a>
       <a href="contact.html">Contact</a>
-    </div>
-  </nav>
+    </nav>
+  </div>
+</header>
 
-  <section class="hero">
-    <h1>My <span>Projects</span></h1>
-    <p>
-      Here are some of my projects and creative work.
-      I enjoy building websites and learning new technologies.
-    </p>
-  </section>
+<main>
 
-  <section class="projects">
+<section class="hero container">
+  <span class="eyebrow">MY CREATIVE WORK</span>
+  <h1>Explore My <span class="gradient-text">Projects</span></h1>
+  <p>
+    Welcome to my project portfolio. Here you can explore demo
+    website concepts, creative ideas and my web development journey.
+  </p>
+</section>
 
-    <div class="card">
-      <div class="number">PROJECT 01</div>
-      <h2>Personal Portfolio</h2>
-      <p>
-        A personal portfolio website to showcase my skills,
-        introduction and projects.
-      </p>
-      <div class="tags">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-      </div>
-      <div class="buttons">
-        <a class="demo" href="index.html">Live Demo</a>
-        <a class="github" href="https://github.com/abhinav273013-source" target="_blank" rel="noopener">GitHub</a>
-      </div>
+<section class="projects-section container">
+
+  <div class="toolbar">
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="business">Business</button>
+      <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+      <button class="filter-btn" data-filter="education">Education</button>
+      <button class="filter-btn" data-filter="personal">Personal</button>
     </div>
 
-    <div class="card">
-      <div class="number">PROJECT 02</div>
-      <h2>English Learning Website</h2>
-      <p>
-        A learning platform concept where students can
-        practice spoken English and access study materials.
-      </p>
-      <div class="tags">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-      </div>
-      <div class="buttons">
-        <a class="demo" href="#">Live Demo</a>
-        <a class="github" href="https://github.com/abhinav273013-source" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
+    <input
+      type="search"
+      class="search-box"
+      id="searchInput"
+      placeholder="Search projects..."
+      aria-label="Search projects">
+  </div>
 
-    <div class="card">
-      <div class="number">PROJECT 03</div>
-      <h2>Business Website</h2>
-      <p>
-        A modern website concept for businesses to present
-        their services and connect with customers.
-      </p>
-      <div class="tags">
-        <span>Web Design</span>
-        <span>HTML</span>
-        <span>CSS</span>
-      </div>
-      <div class="buttons">
-        <a class="demo" href="#">Live Demo</a>
-        <a class="github" href="https://github.com/abhinav273013-source" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
+  <div class="project-grid" id="projectGrid">
 
-  </section>
+    <!-- PROJECT 1 -->
+    <article class="project-card" data-category="business"
+      data-name="restaurant website">
+      <div class="project-visual visual-restaurant">
+        <div class="mockup">
+          <div class="mockup-top"></div>
+          <strong>FOOD HOUSE</strong>
+          <div class="mockup-image"></div>
+          <div class="mockup-lines"></div>
+          <div class="mockup-lines short"></div>
+        </div>
+      </div>
+      <div class="project-content">
+        <span class="project-category">Business Website</span>
+        <h3>Restaurant Website</h3>
+        <p>A modern restaurant website concept with menu,
+          food highlights and contact information.</p>
+        <div class="tags">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+        <div class="project-actions">
+          <button class="btn btn-primary details-btn"
+            data-project="restaurant">View Details</button>
+        </div>
+      </div>
+    </article>
 
-  <footer>
-    <p>© 2026 Abhinav Singh. All Rights Reserved.</p>
-  </footer>
+    <!-- PROJECT 2 -->
+    <article class="project-card" data-category="ecommerce"
+      data-name="ecommerce shopping website">
+      <div class="project-visual visual-shop">
+        <div class="mockup">
+          <div class="mockup-top"></div>
+          <strong>SHOP NOW</strong>
+          <div class="mockup-image"></div>
+          <div class="mockup-lines"></div>
+          <div class="mockup-lines short"></div>
+        </div>
+      </div>
+      <div class="project-content">
+        <span class="project-category">E-commerce</span>
+        <h3>Online Shopping Website</h3>
+        <p>An online store concept with product sections,
+          product highlights and shopping layout.</p>
+        <div class="tags">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+        <div class="project-actions">
+          <button class="btn btn-primary details-btn"
+            data-project="shop">View Details</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 3 -->
+    <article class="project-card" data-category="education"
+      data-name="online learning education website">
+      <div class="project-visual visual-education">
+        <div class="mockup">
+          <div class="mockup-top"></div>
+          <strong>LEARN ACADEMY</strong>
+          <div class="mockup-image"></div>
+          <div class="mockup-lines"></div>
+          <div class="mockup-lines short"></div>
+        </div>
+      </div>
+      <div class="project-content">
+        <span class="project-category">Education</span>
+        <h3>Online Learning Website</h3>
+        <p>An education website concept for courses,
+          learning resources and student information.</p>
+        <div class="tags">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+        <div class="project-actions">
+          <button class="btn btn-primary details-btn"
+            data-project="education">View Details</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 4 -->
+    <article class="project-card" data-category="personal"
+      data-name="personal developer portfolio">
+      <div class="project-visual visual-portfolio">
+        <div class="mockup">
+          <div class="mockup-top"></div>
+          <strong>MY PORTFOLIO</strong>
+          <div class="mockup-image"></div>
+          <div class="mockup-lines"></div>
+          <div class="mockup-lines short"></div>
+        </div>
+      </div>
+      <div class="project-content">
+        <span class="project-category">Personal Website</span>
+        <h3>Developer Portfolio</h3>
+        <p>A personal portfolio concept to introduce a developer,
+          display skills and showcase projects.</p>
+        <div class="tags">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+        <div class="project-actions">
+          <button class="btn btn-primary details-btn"
+            data-project="portfolio">View Details</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 5 -->
+    <article class="project-card" data-category="business"
+      data-name="fitness gym website">
+      <div class="project-visual visual-fitness">
+        <div class="mockup">
+          <div class="mockup-top"></div>
+          <strong>FITNESS CLUB</strong>
+          <div class="mockup-image"></div>
+          <div class="mockup-lines"></div>
+          <div class="mockup-lines short"></div>
+        </div>
+      </div>
+      <div class="project-content">
+        <span class="project-category">Business Website</span>
+        <h3>Fitness Club Website</h3>
+        <p>A fitness website concept with workout sections,
+          membership information and contact details.</p>
+        <div class="tags">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+        <div class="project-actions">
+          <button class="btn btn-primary details-btn"
+            data-project="fitness">View Details</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 6 -->
+    <article class="project-card" data-category="business"
+      data-name="travel tourism website">
+      <div class="project-visual visual-travel">
+        <div class="mockup">
+          <div class="mockup-top"></div>
+          <strong>EXPLORE WORLD</strong>
+          <div class="mockup-image"></div>
+          <div class="mockup-lines"></div>
+          <div class="mockup-lines short"></div>
+        </div>
+      </div>
+      <div class="project-content">
+        <span class="project-category">Business Website</span>
+        <h3>Travel Website</h3>
+        <p>A travel website concept featuring destinations,
+          travel information and an attractive layout.</p>
+        <div class="tags">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+        <div class="project-actions">
+          <button class="btn btn-primary details-btn"
+            data-project="travel">View Details</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="empty-message" id="emptyMessage">
+    <h3>No projects found</h3>
+    <p>Try another search or category.</p>
+  </div>
+
+</section>
+
+<section class="container">
+  <div class="cta">
+    <h2>Have a Project in Mind?</h2>
+    <p>Let's discuss your idea and create something useful together.</p>
+    <a href="contact.html" class="btn btn-primary">
+      Contact Me →
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- PROJECT DETAILS MODAL -->
+<div class="modal" id="projectModal" role="dialog"
+  aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose"
+      aria-label="Close details">&times;</button>
+    <span class="project-category">PROJECT CONCEPT</span>
+    <h2 id="modalTitle">Project Title</h2>
+    <p id="modalDescription"></p>
+    <strong>Technologies</strong>
+    <div class="tags" id="modalTags" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> Abhinav. All Rights Reserved.</p>
+    <p>Designed with creativity and passion.</p>
+  </div>
+</footer>
+
+<script>
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+  menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "☰";
+  });
+});
+
+/* PROJECT FILTER AND SEARCH */
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const cards = document.querySelectorAll(".project-card");
+const searchInput = document.getElementById("searchInput");
+const emptyMessage = document.getElementById("emptyMessage");
+
+let activeFilter = "all";
+
+function filterProjects() {
+  const searchText = searchInput.value.toLowerCase().trim();
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const category = card.dataset.category;
+    const name = card.dataset.name;
+
+    const matchesCategory =
+      activeFilter === "all" || category === activeFilter;
+
+    const matchesSearch = name.includes(searchText);
+
+    const show = matchesCategory && matchesSearch;
+
+    card.style.display = show ? "flex" : "none";
+
+    if (show) visibleCount++;
+  });
+
+  emptyMessage.style.display =
+    visibleCount === 0 ? "block" : "none";
+}
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    activeFilter = button.dataset.filter;
+    filterProjects();
+  });
+});
+
+searchInput.addEventListener("input", filterProjects);
+
+/* PROJECT DETAILS */
+
+const projectData = {
+  restaurant: {
+    title: "Restaurant Website",
+    description: "A demo concept for a restaurant. It can include a home page, menu, food gallery, restaurant information and contact section.",
+    tags: ["HTML", "CSS", "JavaScript"]
+  },
+  shop: {
+    title: "Online Shopping Website",
+    description: "A demo concept for an online store. It can include product cards, categories, prices and a shopping interface.",
+    tags: ["HTML", "CSS", "JavaScript"]
+  },
+  education: {
+    title: "Online Learning Website",
+    description: "A demo concept for an education platform. It can include course information, study resources and student sections.",
+    tags: ["HTML", "CSS", "JavaScript"]
+  },
+  portfolio: {
+    title: "Developer Portfolio",
+    description: "A personal website concept to present a developer's introduction, skills, work and contact information.",
+    tags: ["HTML", "CSS", "JavaScript"]
+  },
+  fitness: {
+    title: "Fitness Club Website",
+    description: "A demo concept for a gym or fitness business. It can show workout information, membership plans and contact details.",
+    tags: ["HTML", "CSS", "JavaScript"]
+  },
+  travel: {
+    title: "Travel Website",
+    description: "A demo concept for a travel business. It can show destinations, travel packages and useful visitor information.",
+    tags: ["HTML", "CSS", "JavaScript"]
+  }
+};
+
+const modal = document.getElementById("projectModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalDescription = document.getElementById("modalDescription");
+const modalTags = document.getElementById("modalTags");
+const modalClose = document.getElementById("modalClose");
+
+document.querySelectorAll(".details-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const project = projectData[button.dataset.project];
+
+    modalTitle.textContent = project.title;
+    modalDescription.textContent = project.description;
+    modalTags.replaceChildren();
+
+    project.tags.forEach(tag => {
+      const span = document.createElement("span");
+      span.textContent = tag;
+      modalTags.appendChild(span);
+    });
+
+    modal.classList.add("show");
+    modalClose.focus();
+  });
+});
+
+function closeModal() {
+  modal.classList.remove("show");
+}
+
+modalClose.addEventListener("click", closeModal);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeModal();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+
+/* CURRENT YEAR */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
 
 </body>
 </html>
+
